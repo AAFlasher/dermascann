@@ -4,7 +4,9 @@ import '../screens/home/home_screen.dart';
 import '../screens/camera/camera_screen.dart';
 import '../screens/analysis/analysis_result_screen.dart';
 import '../screens/lesion/lesion_detail_screen.dart';
-import '../screens/profile/profile_screen.dart';
+import '../screens/profile/profile_page.dart';
+import '../screens/profile/edit_profile_page.dart';
+import '../screens/profile/education_detail_page.dart';
 import '../screens/lesion/lesions_screen.dart';
 import '../screens/share/share_report_screen.dart';
 import '../services/ai_service.dart';
@@ -18,6 +20,8 @@ class AppRoutes {
   static const String lesionDetail = '/lesion-detail';
   static const String shareReport = '/share-report';
   static const String profile = '/profile';
+  static const String editProfile = '/edit-profile';
+  static const String educationDetail = '/education-detail';
   static const String lesions = '/lesions';
 }
 
@@ -61,7 +65,31 @@ class AppRouter {
         );
 
       case AppRoutes.profile:
-        return _slideRoute(const ProfileScreen(), settings);
+        return _slideRoute(const ProfilePage(), settings);
+
+      case AppRoutes.editProfile:
+        final args = settings.arguments as Map<String, dynamic>?;
+        return _slideRoute(
+          EditProfilePage(
+            initialName: args?['name'] ?? '',
+            initialEmail: args?['email'] ?? '',
+            initialImagePath: args?['imagePath'],
+          ),
+          settings,
+        );
+
+      case AppRoutes.educationDetail:
+        final args = settings.arguments as Map<String, dynamic>?;
+        return _slideRoute(
+          EducationDetailPage(
+            title: args?['title'] ?? '',
+            description: args?['description'] ?? '',
+            fullContent: args?['fullContent'] ?? '',
+            icon: args?['icon'] ?? Icons.info,
+            color: args?['color'] ?? Colors.blue,
+          ),
+          settings,
+        );
 
       case AppRoutes.lesions:
         return _fadeRoute(const LesionsScreen(), settings);
